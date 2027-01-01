@@ -12,7 +12,7 @@ COVERAGE_BINARY := $(COVERAGE_DIR)/MathLibTest
 COVERAGE_REPORT_DIR := $(COVERAGE_DIR)/html
 COVERAGE_HTML := $(COVERAGE_REPORT_DIR)/index.html
 
-.PHONY: all clean coverage deb package-test release-package rpm sample style-check test
+.PHONY: all clean docs coverage deb package-test release-package rpm sample style-check test
 
 all:
 
@@ -37,8 +37,11 @@ $(TEST_BINARY): Tests/MathLibTest.cpp $(wildcard Include/*.h)
 	mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -IInclude Tests/MathLibTest.cpp $(GTEST_LIBS) -o $@
 
+docs:
+	./scripts/build_docs.sh
+
 clean:
-	rm -rf dist
+	rm -rf dist docs
 	rm -f Binary/Sample $(TEST_BINARY) $(COVERAGE_BINARY) \
 		$(COVERAGE_BINARY).gcda $(COVERAGE_BINARY).gcno
 	rm -rf $(COVERAGE_REPORT_DIR)

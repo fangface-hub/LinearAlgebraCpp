@@ -1,0 +1,12 @@
+PROJECT_NAME           = "LinearAlgebraCpp"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = Include DoxygenDocs/mainpage.md
+USE_MDFILE_AS_MAINPAGE = DoxygenDocs/mainpage.md
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = latex
+USE_PDFLATEX           = YES
+PDF_HYPERLINKS         = YES
+LATEX_BATCHMODE        = YES
