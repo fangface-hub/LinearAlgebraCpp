@@ -30,6 +30,10 @@ done
 cmp "$source_dir/LICENSE" \
   "$work/deb/usr/share/doc/linearalgebracpp-dev/copyright"
 rpm -qlp "$rpm" | grep -E '/LICENSE$' >/dev/null
+for page in Matrix RowVector ColVector; do
+  [ -s "$work/deb/usr/share/man/man3/$page.3.gz" ]
+  rpm -qlp "$rpm" | grep -E "/man/man3/$page\\.3" >/dev/null
+done
 
 PACKAGE_VERSION=3.4.5 make deb
 [ "$(dpkg-deb -f dist/linearalgebracpp-dev_3.4.5_all.deb Version)" = 3.4.5 ]

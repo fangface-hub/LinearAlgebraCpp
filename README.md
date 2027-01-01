@@ -4,6 +4,18 @@ A lightweight header-only C++ template library for linear algebra.
 
 LinearAlgebraCpp aims to provide a simple and readable implementation of linear algebra algorithms. The library is intended for education, embedded development, testing, and small-to-medium scale applications where code readability and ease of integration are more important than highly optimized numerical performance.
 
+## API Documentation
+
+- HTML: https://fangface-hub.github.io/LinearAlgebraCpp/
+- PDF: https://fangface-hub.github.io/LinearAlgebraCpp/LinearAlgebraCpp-API.pdf
+
+Generated with Doxygen and published to GitHub Pages by the `API Documentation` workflow.
+To generate it locally (requires `doxygen` and a LaTeX installation):
+
+```bash
+make docs   # or ./scripts/build_docs.sh
+```
+
 ## Features
 
 ### Matrix
@@ -96,6 +108,8 @@ library to install in `/usr/local/lib`.
 
 ### Building Packages
 
+The `.deb` and `.rpm` packages include man(3) pages (e.g. `man 3 Matrix`) generated with Doxygen, so `doxygen` is required to build them.
+
 Install `make`, `tar`, `gzip`, and the appropriate packaging tools:
 
 - Ubuntu: `dpkg-deb` (from `dpkg`) for deb, `rpm` for rpmbuild.
@@ -111,7 +125,7 @@ make package-test     # test package contents and version selection
 ```
 
 The package version is read from the `VERSION` file at the repository root
-(`X.Y.Z`, currently `1.0.0`). To override it for a development build, set
+(`X.Y.Z`, currently `1.0.1`). To override it for a development build, set
 `PACKAGE_VERSION` to an `X.Y.Z` version:
 
 ```bash
